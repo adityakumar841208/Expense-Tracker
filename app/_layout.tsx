@@ -1,29 +1,64 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { FontAwesome } from '@expo/vector-icons';
+import { Tabs } from 'expo-router/tabs';
 
-import { useColorScheme } from '@/hooks/useColorScheme';
-
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
-  const [loaded] = useFonts({
-    SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
-  });
-
-  if (!loaded) {
-    // Async font loading only occurs in development.
-    return null;
-  }
-
+export default function Layout() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="+not-found" />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    // Use the Tabs component to create bottom tab navigation.
+    // Each Tabs.Screen represents a tab.
+    <Tabs
+      screenOptions={{
+        // This sets the color for the active tab icon and label.
+        tabBarActiveTintColor: 'red',
+      }}
+    >
+      <Tabs.Screen
+        name="index"
+        options={{
+          headerTitle: "Aditya's Expense Tracker",
+          title: 'Home', // This is the label for the tab.
+          tabBarIcon: ({ color, size }) => (
+            // This function returns the icon for the tab.
+            <FontAwesome name="home" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="add"
+        options={{
+          headerTitle: 'Add Expense',
+          title: 'Add Expense',
+          tabBarIcon: ({ color, size }) => (
+            <FontAwesome name="plus-square" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="expenses"
+        options={{
+          headerTitle: 'All Expenses',
+          title: 'Expenses',
+          tabBarIcon: ({ color, size }) => (
+            <FontAwesome name="list" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="setting"
+        options={{
+          headerTitle: 'Settings',
+          title: 'Settings',
+          tabBarIcon: ({ color, size }) => (
+            <FontAwesome name="cog" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="edit-expense/[id]"
+        options={{
+            title: 'Edit Expense',
+            href: null, // This hides it from the tab bar
+        }}
+        />
+    </Tabs>
   );
 }
